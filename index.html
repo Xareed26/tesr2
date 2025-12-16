@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Ali's Electricity Store</title>
+    
+    <style>
+        /* General Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            width: 80%;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background: #004d99; /* Dark Blue */
+            color: white;
+            padding: 10px 0;
+            border-bottom: 3px solid #ffcc00; /* Yellow Accent */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            float: left;
+        }
+
+        header nav ul {
+            list-style: none;
+            float: right;
+            padding-top: 5px;
+        }
+
+        header nav ul li {
+            display: inline;
+            padding: 0 20px 0 20px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 16px;
+        }
+
+        header a:hover {
+            color: #ffcc00;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            /* Placeholder background image. Replace with a real image for Ali's Store */
+            background: url('https://via.placeholder.com/1500x500?text=Powering+Your+Future') no-repeat center center/cover;
+            height: 400px;
+            text-align: center;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h2 {
+            font-size: 45px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px #000;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffcc00;
+            color: #333;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #e6b800;
+        }
+
+        /* --- Products Section --- */
+        .products {
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .products h3 {
+            margin-bottom: 30px;
+            font-size: 28px;
+            color: #004d99;
+        }
+
+        .product-grid {
+            display: flex;
+            justify-content: center; /* Center the grid items */
+            flex-wrap: wrap;
+            gap: 20px; /* Space between products */
+        }
+
+        .product-item {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 15px;
+            width: 300px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+        
+        .product-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .product-item img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            color: #e65c00; /* Orange */
+            font-weight: bold;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .add-to-cart {
+            background-color: #38761d; /* Green */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #274f13;
+        }
+
+        /* --- Contact Section --- */
+        .contact-section {
+            background: #004d99;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .contact-section h3 {
+            margin-bottom: 20px;
+        }
+
+        .contact-section form {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .contact-section label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .contact-section input[type="text"],
+        .contact-section input[type="email"],
+        .contact-section textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 5px;
+        }
+        
+        .contact-section .btn {
+            width: 100%;
+            text-align: center;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+            }
+            header h1, header nav ul {
+                float: none;
+                text-align: center;
+            }
+            header nav ul li {
+                padding: 5px 10px;
+                display: block;
+            }
+            .hero h2 {
+                font-size: 30px;
+            }
+            .product-item {
+                width: 90%; /* Products take up most of the screen width */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="container">
+            <h1>Ali's Store ⚡</h1>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#contact">Contact</a></li>
+                </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h2>Powering Your World, Safely.</h2>
+            <p>Your local source for quality electrical supplies and professional service.</p>
+            <a href="#products" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <section id="products" class="products container">
+        <h3>Featured Products</h3>
+        <div class="product-grid">
+            <div class="product-item">
+                <img src="https://via.placeholder.com/280x180?text=Copper+Wire" alt="Electrical Wire Coil">
+                <h4>Copper Electrical Wire (14 AWG)</h4>
+                <p class="price">$15.99 per meter</p>
+                <button class="add-to-cart" data-product="Wire">Add to Cart</button>
+            </div>
+            <div class="product-item">
+                <img src="https://via.placeholder.com/280x180?text=Wall+Outlet" alt="Wall Outlet and Switch">
+                <h4>Heavy-Duty Wall Outlet (20A)</h4>
+                <p class="price">$8.50</p>
+                <button class="add-to-cart" data-product="Outlet Set">Add to Cart</button>
+            </div>
+            <div class="product-item">
+                <img src="https://via.placeholder.com/280x180?text=LED+Bulb" alt="LED Light Bulb">
+                <h4>Energy-Saving LED Bulb (9W)</h4>
+                <p class="price">$4.99</p>
+                <button class="add-to-cart" data-product="LED Bulb">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h3>Need a Quote or Have a Question?</h3>
+            <form id="contactForm">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+
+                <button type="submit" class="btn">Send Message</button>
+                <p id="formMessage" style="margin-top: 15px;"></p>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Ali's Electricity Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // A simple function to handle the "Add to Cart" button click
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartButtons = document.querySelectorAll('.add-to-cart');
+
+            cartButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const productName = button.getAttribute('data-product');
+                    
+                    // Basic alert to confirm the action
+                    alert(`Added "${productName}" to your simulated cart!`);
+                    
+                    console.log(`${productName} added.`);
+                });
+            });
+
+            // A function to handle the Contact Form submission
+            const contactForm = document.getElementById('contactForm');
+            const formMessage = document.getElementById('formMessage');
+
+            contactForm.addEventListener('submit', function(event) {
+                event.preventDefault(); // Stop the default form submission (page reload)
+
+                // Get form data
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                
+                // Simulate a successful submission
+                formMessage.textContent = `Thank you, ${name}! Your message has been received. We will contact you at ${email} shortly.`;
+                formMessage.style.color = '#ffcc00'; // Yellow color for success message
+                
+                // Clear the form fields
+                document.getElementById('name').value = '';
+                document.getElementById('email').value = '';
+                document.getElementById('message').value = '';
+
+                console.log('Form Submitted:', { name, email });
+            });
+        });
+    </script>
+</body>
+</html>
